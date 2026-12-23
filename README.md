@@ -1,10 +1,21 @@
-# Tabakta besin kalori hesaplayıcı
+# Tabakta: sitene ekleyebileceğin beslenme araçları
 
-Sitene ekleyebileceğin ücretsiz bir besin kalori hesaplayıcı. Ziyaretçin besini seçer, gramını yazar; kalori,
+Dört ücretsiz Türkçe araç:
+
+- [Besin kalori hesaplama](https://tabakta.app/besin-kalori-hesaplama): Besini seç, gramını yaz; kalori, protein, karbonhidrat ve yağı gör. Öğün toplamı da var.
+- [Vücut ölçüleri hesaplama](https://tabakta.app/vucut-olculeri-hesaplama): Beden kitle indeksi, bel-boy oranı, bel-kalça oranı ve vücut yağ oranı tek yerde.
+- [Protein ve makro hesaplama](https://tabakta.app/protein-makro-hesaplama): Kilona göre günlük protein ve kendi kalori sayına göre makro dağılımı, gram olarak.
+- [Su ihtiyacı hesaplama](https://tabakta.app/su-ihtiyaci-hesaplama): Günde ne kadar su içmeli? Litre ve bardak olarak.
+
+Hepsinin kodu tek sayfada: https://tabakta.app/araclar
+
+## Besin kalori hesaplayıcı
+
+Ziyaretçin besini seçer, gramını yazar; kalori,
 protein, karbonhidrat ve yağı hemen görür. Birkaç besini öğüne ekleyip toplamı da görebilir.
 
 - 1728 besin, 100 gram değerleriyle. Değerler açık kaynaklardan gelir (aşağıda).
-- Kendi kutusunda (iframe) çalışır. Sitene çerez, takip kodu ya da reklam eklemez.
+- Kendi kutusunda çalışır. Sitene çerez, takip kodu ya da reklam eklemez.
 - Canlı örnek: https://tabakta.app/besin-kalori-hesaplama
 
 ## Sitene ekle
@@ -12,25 +23,56 @@ protein, karbonhidrat ve yağı hemen görür. Birkaç besini öğüne ekleyip t
 Bu kodu sayfanın gövdesine (`<body>` içine) yapıştır:
 
 ```html
-<iframe src="https://tabakta.app/gomulu/kalori" title="Besin kalori hesaplayıcı" width="100%" height="560" loading="lazy" frameborder="0"></iframe>
-<p><a href="https://tabakta.app/besin-kalori-hesaplama">Besin kalori hesaplayıcı</a> · Tabakta</p>
+<div class="tabakta-arac" data-arac="kalori">
+  <p><a href="https://tabakta.app/besin-kalori-hesaplama">Tabakta</a> besin kalori hesaplayıcısı</p>
+</div>
+<script src="https://tabakta.app/gomulu/tabakta.js" async></script>
 ```
 
-Altındaki link hesaplayıcının kaynağını gösterir; lütfen silme.
+Tek şart, kodun içindeki Tabakta linkidir: ziyaretçinin görebileceği şekilde kalsın. Link silinir ya da gizlenirse araç
+açılmaz. Linke istersen `rel="nofollow"` ekleyebilirsin.
+
+Diğer araçların kodları:
+
+Vücut ölçüleri hesaplama:
+
+```html
+<div class="tabakta-arac" data-arac="vucut">
+  <p><a href="https://tabakta.app/vucut-olculeri-hesaplama">Tabakta</a> vücut ölçüleri hesaplayıcısı</p>
+</div>
+<script src="https://tabakta.app/gomulu/tabakta.js" async></script>
+```
+
+Protein ve makro hesaplama:
+
+```html
+<div class="tabakta-arac" data-arac="protein">
+  <p><a href="https://tabakta.app/protein-makro-hesaplama">Tabakta</a> protein ve makro hesaplayıcısı</p>
+</div>
+<script src="https://tabakta.app/gomulu/tabakta.js" async></script>
+```
+
+Su ihtiyacı hesaplama:
+
+```html
+<div class="tabakta-arac" data-arac="su">
+  <p><a href="https://tabakta.app/su-ihtiyaci-hesaplama">Tabakta</a> su ihtiyacı hesaplayıcısı</p>
+</div>
+<script src="https://tabakta.app/gomulu/tabakta.js" async></script>
+```
 
 ### Siteni yapay zekâyla mı yapıyorsun?
 
 Yapay zekâ aracına (ChatGPT, Claude, Lovable, Wix, WordPress yardımcısı…) şunu yaz:
 
-> Sayfama tabakta.app'in besin kalori hesaplayıcısını ekle. Aşağıdaki kodu değiştirmeden, sayfanın gövdesine koy.
-> Altındaki linki silme.
+> Sayfama tabakta.app'in besin kalori hesaplayıcısını ekle. Aşağıdaki kodu değiştirmeden, sayfanın gövdesine koy. Tabakta linkini silme ve gizleme; link görünmezse hesaplayıcı açılmaz.
 
 Sonra yukarıdaki kodu ver.
 
 ### Boyut
 
-- Genişlik: `width="100%"`, kutu en çok 520 piksele kadar güzel görünür. Dar bir sütun için `width="360"` yazabilirsin.
-- Yükseklik: `height="560"` öğün listesine yer bırakır. Daha kısa bir kutu için `height="420"` yaz.
+Araç, koyduğun sütunun genişliğini kullanır ve yüksekliğini kendisi ayarlar.
+WordPress'te "Özel HTML" bloğunu kullan. Script eklemeye izin vermeyen sitelerde araç çalışmaz; oradan sayfaya link ver.
 
 ## Veri
 
@@ -51,8 +93,9 @@ Değerler ortalamadır; tıbbi tavsiye yerine geçmez.
 
 ## English
 
-A free, embeddable food calorie calculator in Turkish. Paste the iframe code above into your page. It sets no
-cookies and runs no trackers. The food data (`data/besinler.json`, live at https://tabakta.app/data/besinler.json) comes from open databases;
+Free, embeddable nutrition tools in Turkish: food calories, body measures, protein and macros, water. Paste a code above
+into your page and keep its visible link to tabakta.app (nofollow is fine); without the link the tool stays closed. The
+tools set no cookies and run no trackers. The food data (`data/besinler.json`, live at https://tabakta.app/data/besinler.json) comes from open databases;
 credit them as listed above. Code: MIT licence.
 
 ---
