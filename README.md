@@ -15,7 +15,8 @@ Ziyaretçin besini seçer, gramını yazar; kalori,
 protein, karbonhidrat ve yağı hemen görür. Birkaç besini öğüne ekleyip toplamı da görebilir.
 
 - 1728 besin, 100 gram değerleriyle. Değerler açık kaynaklardan gelir (aşağıda).
-- Kendi kutusunda çalışır. Sitene çerez, takip kodu ya da reklam eklemez.
+- Kendi kutusunda çalışır. Küçük bir script sayfanda çalışır; yalnızca Tabakta linkini denetler ve aracın kutusunu ekler.
+  Sitene çerez, takip kodu ya da reklam eklemez.
 - Canlı örnek: https://tabakta.app/besin-kalori-hesaplama
 
 ## Sitene ekle
@@ -95,7 +96,8 @@ Değerler ortalamadır; tıbbi tavsiye yerine geçmez.
 
 Free, embeddable nutrition tools in Turkish: food calories, body measures, protein and macros, water. Paste a code above
 into your page and keep its visible link to tabakta.app (nofollow is fine); without the link the tool stays closed. The
-tools set no cookies and run no trackers. The food data (`data/besinler.json`, live at https://tabakta.app/data/besinler.json) comes from open databases;
+tools set no cookies and run no trackers. A small script runs in your page: it only checks for the Tabakta link and adds the
+tool's frame. The food data (`data/besinler.json`, live at https://tabakta.app/data/besinler.json) comes from open databases;
 credit them as listed above. Code: MIT licence.
 
 ---
